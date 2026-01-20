@@ -1,0 +1,11 @@
+<div class="container my-4">
+  <h1>Edit <%= @list.name %></h1>
+
+  <%= simple_form_for @list do |f| %>
+    <%= f.input :name, placeholder: "Enter list name..." %>
+    <%= f.input :photo, label: "Photo URL", placeholder: "https://images.unsplash.com/...", hint: "Use direct image URL (right-click image → Copy image address)" %>
+    <%= f.submit "Update list", class: "btn btn-success" %>
+  <% end %>
+
+  <%= link_to "Back to list", list_path(@list), class: "btn btn-light mt-3" %>
+</div>

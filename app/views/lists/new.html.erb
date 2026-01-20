@@ -1,0 +1,9 @@
+<div class="container my-4">
+  <h1>Create a new list</h1>
+
+  <%= simple_form_for @list do |f| %>
+    <%= f.input :name, placeholder: "Enter list name..." %>
+    <%= f.input :photo, label: "Photo URL", placeholder: "https://images.unsplash.com/...", hint: "Use direct image URL (right-click image → Copy image address)" %>
+    <%= f.submit "Create list", class: "btn btn-success" %>
+  <% end %>
+</div>

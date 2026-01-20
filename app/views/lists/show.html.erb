@@ -1,0 +1,70 @@
+<div class="container my-4">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h1><%= @list.name %></h1>
+    <div>
+      <%= link_to "Edit", edit_list_path(@list), class: "btn btn-outline-secondary me-2" %>
+      <%= link_to "Back to lists", lists_path, class: "btn btn-light" %>
+    </div>
+  </div>
+
+  <div class="row">
+    <% @list.bookmarks.each do |bookmark| %>
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card-m">
+          <div class="card-img" style="background-image: url('<%= bookmark.movie.poster_url %>')"></div>
+          <div class="card-bd p-3">
+            <h5><%= bookmark.movie.title %> • <%= bookmark.movie.rating %> ⭐</h5>
+            <p class="text-muted small"><%= bookmark.movie.overview %></p>
+            <% if bookmark.comment.present? %>
+              <p class="fst-italic">"<%= bookmark.comment %>"</p>
+            <% end %>
+            <%= link_to "delete", bookmark_path(bookmark), data: { turbo_method: :delete }, class: "text-danger" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <hr class="my-4">
+
+  <h3>Add a movie</h3>
+  <%= simple_form_for [@list, @bookmark] do |f| %>
+    <%= f.association :movie, prompt: "Select a movie" %>
+    <%= f.input :comment, placeholder: "Add a comment..." %>
+    <%= f.submit "Add bookmark", class: "btn btn-success" %>
+  <% end %>
+
+  <hr class="my-4">
+
+  <div class="row">
+    <div class="col-12 col-md-6">
+      <h3>Reviews</h3>
+      <% @list.reviews.each do |review| %>
+        <div class="rev-it border-bottom py-3">
+          <div class="stars mb-1">
+            <% review.rating.times do %>
+              <span class="text-warning">★</span>
+            <% end %>
+            <% (5 - review.rating).times do %>
+              <span class="text-muted">★</span>
+            <% end %>
+            <small class="text-muted ms-2"><%= time_ago_in_words(review.created_at) %> ago</small>
+          </div>
+          <p class="mb-0"><%= review.content %></p>
+        </div>
+      <% end %>
+      <% if @list.reviews.empty? %>
+        <p class="text-muted">No reviews yet.</p>
+      <% end %>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <h3>Add your review</h3>
+      <%= simple_form_for [@list, @review] do |f| %>
+        <%= f.input :content, as: :text, label: "Comment", placeholder: "Add your review here..." %>
+        <%= f.input :rating, collection: [1, 2, 3, 4, 5], prompt: "Select rating", label: "Rating" %>
+        <%= f.submit "Create Review", class: "btn btn-success" %>
+      <% end %>
+    </div>
+  </div>
+</div>

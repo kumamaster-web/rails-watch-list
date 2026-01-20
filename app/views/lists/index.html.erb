@@ -1,0 +1,26 @@
+<div class="banner">
+  <div class="wrap">
+    <h1>Save any kind of movies</h1>
+    <p>Classic</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="d-flex align-items-center justify-content-between my-4">
+    <h2>My Lists</h2>
+    <%= link_to "Create a movie list", new_list_path, class: "btn btn-success" %>
+  </div>
+
+  <div class="row">
+    <% @lists.each do |list| %>
+      <div class="col-12 col-md-4 mb-4">
+        <%= link_to list_path(list), class: "card-l" do %>
+          <div class="card-bg" style="background-image: url('<%= list.photo %>')"></div>
+          <div class="card-tx">
+            <h3><%= list.name %></h3>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
