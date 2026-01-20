@@ -3,7 +3,12 @@
 
   <%= simple_form_for @list do |f| %>
     <%= f.input :name, placeholder: "Enter list name..." %>
-    <%= f.input :photo, label: "Photo URL", placeholder: "https://images.unsplash.com/...", hint: "Use direct image URL (right-click image → Copy image address)" %>
+    <% if @list.photo.attached? %>
+      <div class="mb-3">
+        <%= cl_image_tag @list.photo.key, height: 150, crop: :fill, class: "rounded" %>
+      </div>
+    <% end %>
+    <%= f.input :photo, as: :file, label: "New photo" %>
     <%= f.submit "Update list", class: "btn btn-success" %>
   <% end %>
 

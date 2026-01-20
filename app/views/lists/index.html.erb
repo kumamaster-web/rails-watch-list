@@ -15,7 +15,11 @@
     <% @lists.each do |list| %>
       <div class="col-12 col-md-4 mb-4">
         <%= link_to list_path(list), class: "card-l" do %>
-          <div class="card-bg" style="background-image: url('<%= list.photo %>')"></div>
+          <% if list.photo.attached? %>
+            <div class="card-bg" style="background-image: url('<%= cl_image_path list.photo.key, height: 300, crop: :fill %>')"></div>
+          <% else %>
+            <div class="card-bg" style="background-color: #333"></div>
+          <% end %>
           <div class="card-tx">
             <h3><%= list.name %></h3>
           </div>

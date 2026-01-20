@@ -1,5 +1,7 @@
 {
   "chat.tools.terminal.autoApprove": {
-    "bin/rails": true
+    "bin/rails": true,
+    "pkill": true,
+    "bundle": true
   }
 }
