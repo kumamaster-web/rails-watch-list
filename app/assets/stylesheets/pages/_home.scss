@@ -27,7 +27,7 @@ body {
   background-size: cover;
   background-position: center top;
   opacity: 0.4;
-  
+
   &::after {
     content: '';
     position: absolute;
@@ -91,15 +91,15 @@ body {
   padding-bottom: 1rem;
   scrollbar-width: thin;
   scrollbar-color: $accent-purple transparent;
-  
+
   &::-webkit-scrollbar {
     height: 6px;
   }
-  
+
   &::-webkit-scrollbar-track {
     background: transparent;
   }
-  
+
   &::-webkit-scrollbar-thumb {
     background: $accent-purple;
     border-radius: 3px;
@@ -112,7 +112,7 @@ body {
   width: 150px;
   cursor: pointer;
   transition: transform 0.3s ease;
-  
+
   &:hover {
     transform: scale(1.05);
   }
@@ -152,11 +152,11 @@ body {
   aspect-ratio: 16/9;
   background: $dark-card;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
-    
+
     .list-card-bg {
       transform: scale(1.1);
     }
@@ -232,7 +232,7 @@ body {
   color: white;
   font-weight: 600;
   transition: transform 0.2s, box-shadow 0.2s;
-  
+
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
@@ -248,7 +248,7 @@ body {
   color: white;
   font-weight: 500;
   transition: all 0.2s;
-  
+
   &:hover {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.5);
@@ -264,25 +264,25 @@ body {
     color: $text-primary;
     border-radius: 12px;
     padding: 1rem;
-    
+
     &:focus {
       background: $dark-surface;
       border-color: $accent-purple;
       box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
       color: $text-primary;
     }
-    
+
     &::placeholder {
       color: $text-muted;
     }
   }
-  
+
   .form-label, label {
     color: $text-secondary;
     font-weight: 500;
     margin-bottom: 0.5rem;
   }
-  
+
   .form-text {
     color: $text-muted;
   }
@@ -306,7 +306,7 @@ body {
   border-radius: 12px;
   margin-bottom: 1rem;
   transition: transform 0.2s;
-  
+
   &:hover {
     transform: translateX(5px);
   }
@@ -359,7 +359,7 @@ body {
   color: $accent-pink;
   font-size: 0.8rem;
   text-decoration: none;
-  
+
   &:hover {
     color: lighten($accent-pink, 10%);
   }
@@ -369,7 +369,7 @@ body {
 .review-item {
   padding: 1rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  
+
   &:last-child {
     border-bottom: none;
   }
@@ -378,7 +378,7 @@ body {
 .review-stars {
   color: #fbbf24;
   margin-bottom: 0.5rem;
-  
+
   .empty {
     color: $text-muted;
   }

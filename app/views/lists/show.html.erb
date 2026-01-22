@@ -44,7 +44,7 @@
     <div class="col-12 col-lg-8">
       <div class="content-card">
         <h3 class="mb-4" style="color: white; font-weight: 600;">Bookmarked Movies</h3>
-        
+
         <% @list.bookmarks.each do |bookmark| %>
           <div class="bookmark-item">
             <div class="bookmark-poster" style="background-image: url('<%= bookmark.movie.poster_url %>');"></div>
@@ -82,7 +82,7 @@
     <div class="col-12 col-lg-4">
       <div class="content-card">
         <h3 class="mb-4" style="color: white; font-weight: 600;">Reviews</h3>
-        
+
         <% @list.reviews.each do |review| %>
           <div class="review-item">
             <div class="review-stars">
