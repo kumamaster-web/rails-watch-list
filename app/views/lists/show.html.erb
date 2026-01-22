@@ -1,70 +1,112 @@
-<div class="container my-4">
-  <div class="d-flex align-items-center justify-content-between mb-4">
-    <h1><%= @list.name %></h1>
-    <div>
-      <%= link_to "Edit", edit_list_path(@list), class: "btn btn-outline-secondary me-2" %>
-      <%= link_to "Back to lists", lists_path, class: "btn btn-light" %>
-    </div>
-  </div>
+<% featured = @list.bookmarks.first&.movie %>
 
-  <div class="row">
-    <% @list.bookmarks.each do |bookmark| %>
-      <div class="col-12 col-md-6 col-lg-4 mb-4">
-        <div class="card-m">
-          <div class="card-img" style="background-image: url('<%= bookmark.movie.poster_url %>')"></div>
-          <div class="card-bd p-3">
-            <h5><%= bookmark.movie.title %> • <%= bookmark.movie.rating %> ⭐</h5>
-            <p class="text-muted small"><%= bookmark.movie.overview %></p>
-            <% if bookmark.comment.present? %>
-              <p class="fst-italic">"<%= bookmark.comment %>"</p>
-            <% end %>
-            <%= link_to "delete", bookmark_path(bookmark), data: { turbo_method: :delete }, class: "text-danger" %>
-          </div>
-        </div>
-      </div>
-    <% end %>
-  </div>
-
-  <hr class="my-4">
-
-  <h3>Add a movie</h3>
-  <%= simple_form_for [@list, @bookmark] do |f| %>
-    <%= f.association :movie, prompt: "Select a movie" %>
-    <%= f.input :comment, placeholder: "Add a comment..." %>
-    <%= f.submit "Add bookmark", class: "btn btn-success" %>
+<!-- Hero Section -->
+<div class="hero-section" style="height: 50vh; min-height: 400px;">
+  <% if featured&.poster_url %>
+    <div class="hero-backdrop" style="background-image: url('<%= featured.poster_url %>');"></div>
   <% end %>
-
-  <hr class="my-4">
-
-  <div class="row">
-    <div class="col-12 col-md-6">
-      <h3>Reviews</h3>
-      <% @list.reviews.each do |review| %>
-        <div class="rev-it border-bottom py-3">
-          <div class="stars mb-1">
-            <% review.rating.times do %>
-              <span class="text-warning">★</span>
-            <% end %>
-            <% (5 - review.rating).times do %>
-              <span class="text-muted">★</span>
-            <% end %>
-            <small class="text-muted ms-2"><%= time_ago_in_words(review.created_at) %> ago</small>
-          </div>
-          <p class="mb-0"><%= review.content %></p>
-        </div>
+  <div class="hero-content">
+    <div class="hero-meta">
+      <span><%= @list.bookmarks.count %> movies</span>
+      <span><%= @list.reviews.count %> reviews</span>
+    </div>
+    <h1 class="hero-title" style="font-size: 3rem;"><%= @list.name %></h1>
+    <div class="d-flex gap-3 mt-4">
+      <%= link_to edit_list_path(@list), class: "btn-outline-custom" do %>
+        <i class="fa-solid fa-pen me-2"></i>Edit List
       <% end %>
-      <% if @list.reviews.empty? %>
-        <p class="text-muted">No reviews yet.</p>
+      <%= link_to lists_path, class: "btn-outline-custom" do %>
+        <i class="fa-solid fa-arrow-left me-2"></i>All Lists
       <% end %>
     </div>
+  </div>
+</div>
 
-    <div class="col-12 col-md-6">
-      <h3>Add your review</h3>
-      <%= simple_form_for [@list, @review] do |f| %>
-        <%= f.input :content, as: :text, label: "Comment", placeholder: "Add your review here..." %>
-        <%= f.input :rating, collection: [1, 2, 3, 4, 5], prompt: "Select rating", label: "Rating" %>
-        <%= f.submit "Create Review", class: "btn btn-success" %>
+<!-- Movies in this list (scroll) -->
+<% if @list.bookmarks.any? %>
+  <div class="movies-scroll-section">
+    <h2 class="section-title">Movies in this list</h2>
+    <div class="movies-scroll">
+      <% @list.bookmarks.each do |bookmark| %>
+        <div class="movie-card">
+          <div class="movie-poster" style="background-image: url('<%= bookmark.movie.poster_url %>');"></div>
+          <div class="movie-card-title"><%= bookmark.movie.title %></div>
+          <div class="movie-card-rating"><%= bookmark.movie.rating %> ⭐</div>
+        </div>
       <% end %>
+    </div>
+  </div>
+<% end %>
+
+<div class="page-container">
+  <div class="row g-4">
+    <!-- Bookmarks Column -->
+    <div class="col-12 col-lg-8">
+      <div class="content-card">
+        <h3 class="mb-4" style="color: white; font-weight: 600;">Bookmarked Movies</h3>
+        
+        <% @list.bookmarks.each do |bookmark| %>
+          <div class="bookmark-item">
+            <div class="bookmark-poster" style="background-image: url('<%= bookmark.movie.poster_url %>');"></div>
+            <div class="bookmark-info">
+              <div class="bookmark-title"><%= bookmark.movie.title %></div>
+              <div class="bookmark-rating"><%= bookmark.movie.rating %> ⭐</div>
+              <div class="bookmark-overview"><%= bookmark.movie.overview %></div>
+              <% if bookmark.comment.present? %>
+                <div class="bookmark-comment">"<%= bookmark.comment %>"</div>
+              <% end %>
+              <%= link_to bookmark_path(bookmark), data: { turbo_method: :delete }, class: "bookmark-delete mt-2 d-inline-block" do %>
+                <i class="fa-solid fa-trash me-1"></i>Remove
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <% if @list.bookmarks.empty? %>
+          <p style="color: rgba(255,255,255,0.5);">No movies bookmarked yet. Add one below!</p>
+        <% end %>
+      </div>
+
+      <!-- Add Movie Form -->
+      <div class="content-card dark-form">
+        <h3 class="mb-4" style="color: white; font-weight: 600;">Add a Movie</h3>
+        <%= simple_form_for [@list, @bookmark] do |f| %>
+          <%= f.association :movie, prompt: "Select a movie", input_html: { class: "form-select" } %>
+          <%= f.input :comment, placeholder: "Add a comment...", input_html: { class: "form-control" } %>
+          <%= f.submit "Add Movie", class: "btn-primary-custom mt-2" %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Reviews Column -->
+    <div class="col-12 col-lg-4">
+      <div class="content-card">
+        <h3 class="mb-4" style="color: white; font-weight: 600;">Reviews</h3>
+        
+        <% @list.reviews.each do |review| %>
+          <div class="review-item">
+            <div class="review-stars">
+              <% review.rating.times do %>★<% end %><% (5 - review.rating).times do %><span class="empty">★</span><% end %>
+              <span class="review-time"><%= time_ago_in_words(review.created_at) %> ago</span>
+            </div>
+            <p class="review-content mb-0"><%= review.content %></p>
+          </div>
+        <% end %>
+
+        <% if @list.reviews.empty? %>
+          <p style="color: rgba(255,255,255,0.5);">No reviews yet.</p>
+        <% end %>
+      </div>
+
+      <!-- Add Review Form -->
+      <div class="content-card dark-form">
+        <h3 class="mb-4" style="color: white; font-weight: 600;">Write a Review</h3>
+        <%= simple_form_for [@list, @review] do |f| %>
+          <%= f.input :content, as: :text, label: false, placeholder: "Share your thoughts...", input_html: { class: "form-control", rows: 3 } %>
+          <%= f.input :rating, collection: [1, 2, 3, 4, 5], prompt: "Rating", input_html: { class: "form-select" } %>
+          <%= f.submit "Submit Review", class: "btn-primary-custom mt-2" %>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>

@@ -1,37 +1,169 @@
-// Specific CSS for your home-page
+// Modern dark theme styles
 
-// Banner
-.banner {
-  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600') center/cover;
-  height: 400px;
+// Base body styles
+body {
+  background: linear-gradient(135deg, $dark-bg 0%, #1a1a2e 50%, #2d1b4e 100%);
+  min-height: 100vh;
+  color: $text-primary;
+}
+
+// Hero section for lists index
+.hero-section {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: white;
+  overflow: hidden;
+  margin-bottom: 2rem;
 }
 
-.banner h1 {
-  font-size: 2.5rem;
+.hero-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.4;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right, rgba(15, 15, 26, 0.95) 0%, rgba(15, 15, 26, 0.5) 50%, rgba(15, 15, 26, 0.3) 100%),
+                linear-gradient(to top, rgba(15, 15, 26, 1) 0%, transparent 50%);
+  }
 }
 
-.banner p {
-  font-size: 1.2rem;
-  color: #1DB954;
-}
-
-// List card
-.card-l {
-  display: block;
-  height: 200px;
+.hero-content {
   position: relative;
-  border-radius: 8px;
+  z-index: 2;
+  padding: 2rem;
+  max-width: 600px;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: $text-secondary;
+  margin-bottom: 1.5rem;
+}
+
+// Movie scroll row
+.movies-scroll-section {
+  padding: 0 2rem 2rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: $text-primary;
+}
+
+.movies-scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: $accent-purple transparent;
+  
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $accent-purple;
+    border-radius: 3px;
+  }
+}
+
+// Movie card (thumbnail)
+.movie-card {
+  flex: 0 0 auto;
+  width: 150px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.movie-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.movie-card-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-card-rating {
+  font-size: 0.75rem;
+  color: $text-muted;
+}
+
+// List card (for lists index)
+.list-card {
+  display: block;
+  position: relative;
+  border-radius: 16px;
   overflow: hidden;
   text-decoration: none;
+  aspect-ratio: 16/9;
+  background: $dark-card;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+    
+    .list-card-bg {
+      transform: scale(1.1);
+    }
+  }
 }
 
-.card-bg {
+.list-card-bg {
   position: absolute;
   top: 0;
   left: 0;
@@ -39,48 +171,239 @@
   bottom: 0;
   background-size: cover;
   background-position: center;
+  transition: transform 0.5s ease;
 }
 
-.card-l:hover .card-bg {
-  transform: scale(1.05);
-  transition: transform 0.3s;
+.list-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(15, 15, 26, 0.95) 0%, rgba(15, 15, 26, 0.3) 100%);
 }
 
-.card-tx {
+.list-card-content {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 16px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  padding: 1.5rem;
   color: white;
 }
 
-.card-tx h3 {
-  margin: 0;
-  font-size: 1.1rem;
+.list-card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
 }
 
-// Movie card
-.card-m {
-  background: white;
+.list-card-count {
+  font-size: 0.85rem;
+  color: $text-secondary;
+}
+
+// Page container
+.page-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+// Buttons
+.btn-primary-custom {
+  background: linear-gradient(135deg, $accent-purple 0%, $accent-pink 100%);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  color: white;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+    color: white;
+  }
+}
+
+.btn-outline-custom {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  color: white;
+  font-weight: 500;
+  transition: all 0.2s;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: white;
+  }
+}
+
+// Forms
+.dark-form {
+  .form-control, .form-select {
+    background: $dark-card;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $text-primary;
+    border-radius: 12px;
+    padding: 1rem;
+    
+    &:focus {
+      background: $dark-surface;
+      border-color: $accent-purple;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+      color: $text-primary;
+    }
+    
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+  
+  .form-label, label {
+    color: $text-secondary;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  
+  .form-text {
+    color: $text-muted;
+  }
+}
+
+// Cards for show page
+.content-card {
+  background: $dark-card;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+// Bookmark item
+.bookmark-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: $dark-surface;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  transition: transform 0.2s;
+  
+  &:hover {
+    transform: translateX(5px);
+  }
+}
+
+.bookmark-poster {
+  width: 80px;
+  height: 120px;
   border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.card-img {
-  height: 200px;
   background-size: cover;
   background-position: center;
+  flex-shrink: 0;
 }
 
-.card-bd h5 {
-  font-size: 1rem;
-  margin-bottom: 8px;
+.bookmark-info {
+  flex: 1;
+  min-width: 0;
 }
 
-.card-bd p {
+.bookmark-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: 0.25rem;
+}
+
+.bookmark-rating {
+  color: #fbbf24;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.bookmark-overview {
   font-size: 0.85rem;
-  line-height: 1.4;
+  color: $text-muted;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bookmark-comment {
+  font-style: italic;
+  color: $text-secondary;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.bookmark-delete {
+  color: $accent-pink;
+  font-size: 0.8rem;
+  text-decoration: none;
+  
+  &:hover {
+    color: lighten($accent-pink, 10%);
+  }
+}
+
+// Reviews
+.review-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.review-stars {
+  color: #fbbf24;
+  margin-bottom: 0.5rem;
+  
+  .empty {
+    color: $text-muted;
+  }
+}
+
+.review-time {
+  font-size: 0.8rem;
+  color: $text-muted;
+  margin-left: 0.5rem;
+}
+
+.review-content {
+  color: $text-secondary;
+  font-size: 0.95rem;
+}
+
+// Legacy compatibility
+.banner {
+  display: none;
+}
+
+.container {
+  color: $text-primary;
+}
+
+.card-l, .card-m, .card-bg, .card-tx, .card-img, .card-bd {
+  // Hide old styles
 }

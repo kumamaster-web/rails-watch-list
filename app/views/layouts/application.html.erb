@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>RailsWatchList</title>
+    <title>WatchList</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -11,14 +11,19 @@
   </head>
 
   <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white">
-      <div class="container">
-        <%= link_to root_path, class: "navbar-brand" do %>
-          🍿
+    <nav class="navbar navbar-dark" style="background: transparent; position: absolute; width: 100%; z-index: 100;">
+      <div class="container-fluid px-4">
+        <%= link_to root_path, class: "navbar-brand d-flex align-items-center gap-2" do %>
+          <span style="font-size: 1.5rem;">🎬</span>
+          <span style="font-weight: 700; letter-spacing: 1px;">WATCHLIST</span>
         <% end %>
-        <div class="ms-auto d-flex">
-          <%= link_to "My lists", lists_path, class: "nav-link" %>
-          <%= link_to "New list", new_list_path, class: "nav-link" %>
+        <div class="d-flex gap-3">
+          <%= link_to lists_path, class: "nav-link text-white" do %>
+            <i class="fa-solid fa-film"></i> Lists
+          <% end %>
+          <%= link_to new_list_path, class: "nav-link text-white" do %>
+            <i class="fa-solid fa-plus"></i> New
+          <% end %>
         </div>
       </div>
     </nav>

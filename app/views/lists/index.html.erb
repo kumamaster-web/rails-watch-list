@@ -1,27 +1,63 @@
-<div class="banner">
-  <div class="wrap">
-    <h1>Save any kind of movies</h1>
-    <p>Classic</p>
+<% featured_movie = Movie.order(rating: :desc).first %>
+
+<!-- Hero Section with Featured Movie -->
+<div class="hero-section">
+  <% if featured_movie %>
+    <div class="hero-backdrop" style="background-image: url('<%= featured_movie.poster_url %>');"></div>
+  <% end %>
+  <div class="hero-content">
+    <div class="hero-meta">
+      <span><%= Date.today.strftime("%b, %d") %></span>
+      <span>movies & lists</span>
+    </div>
+    <% if featured_movie %>
+      <h1 class="hero-title"><%= featured_movie.title.split.first(3).join(' ') %></h1>
+      <p class="hero-subtitle"><%= featured_movie.title %> • <%= featured_movie.rating %> ⭐</p>
+    <% else %>
+      <h1 class="hero-title">Your Movies</h1>
+      <p class="hero-subtitle">Create lists and save your favorite movies</p>
+    <% end %>
   </div>
 </div>
 
-<div class="container">
-  <div class="d-flex align-items-center justify-content-between my-4">
-    <h2>My Lists</h2>
-    <%= link_to "Create a movie list", new_list_path, class: "btn btn-success" %>
+<!-- Movies Scroll Section -->
+<div class="movies-scroll-section">
+  <h2 class="section-title">Top Rated Movies</h2>
+  <div class="movies-scroll">
+    <% Movie.order(rating: :desc).limit(20).each do |movie| %>
+      <div class="movie-card">
+        <div class="movie-poster" style="background-image: url('<%= movie.poster_url %>');"></div>
+        <div class="movie-card-title"><%= movie.title %></div>
+        <div class="movie-card-rating"><%= movie.rating %> ⭐</div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Lists Section -->
+<div class="page-container">
+  <div class="page-header">
+    <h2 class="page-title">My Lists</h2>
+    <%= link_to new_list_path, class: "btn-primary-custom" do %>
+      <i class="fa-solid fa-plus me-2"></i>Create List
+    <% end %>
   </div>
 
-  <div class="row">
+  <div class="row g-4">
     <% @lists.each do |list| %>
-      <div class="col-12 col-md-4 mb-4">
-        <%= link_to list_path(list), class: "card-l" do %>
+      <div class="col-12 col-md-6 col-lg-4">
+        <%= link_to list_path(list), class: "list-card" do %>
           <% if list.photo.attached? %>
-            <div class="card-bg" style="background-image: url('<%= cl_image_path list.photo.key, height: 300, crop: :fill %>')"></div>
+            <div class="list-card-bg" style="background-image: url('<%= cl_image_path list.photo.key, height: 400, crop: :fill %>');"></div>
+          <% elsif list.bookmarks.any? && list.bookmarks.first.movie.poster_url.present? %>
+            <div class="list-card-bg" style="background-image: url('<%= list.bookmarks.first.movie.poster_url %>');"></div>
           <% else %>
-            <div class="card-bg" style="background-color: #333"></div>
+            <div class="list-card-bg" style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);"></div>
           <% end %>
-          <div class="card-tx">
-            <h3><%= list.name %></h3>
+          <div class="list-card-overlay"></div>
+          <div class="list-card-content">
+            <div class="list-card-title"><%= list.name %></div>
+            <div class="list-card-count"><%= list.bookmarks.count %> movies</div>
           </div>
         <% end %>
       </div>

@@ -1,10 +1,22 @@
 // Define variables for your color scheme
 
-// For example:
+// Modern dark theme colors
+$dark-bg: #0f0f1a;
+$dark-card: #1a1a2e;
+$dark-surface: #16162a;
+$purple-gradient-start: #1a1a2e;
+$purple-gradient-end: #2d1b4e;
+$accent-purple: #8b5cf6;
+$accent-pink: #ec4899;
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.7);
+$text-muted: rgba(255, 255, 255, 0.5);
+
+// Legacy colors
 $red: #FD1015;
 $blue: #0D6EFD;
 $yellow: #FFC65A;
 $orange: #E67E22;
-$green: #1EDD88;
+$green: #8b5cf6;
 $gray: #0E0000;
 $light-gray: #F4F4F4;
